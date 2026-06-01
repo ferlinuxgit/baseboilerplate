@@ -1,20 +1,6 @@
-import { NextResponse } from "next/server";
+import { adminUsers } from "@/lib/area3/mock-data";
 
-import { getCurrentAccount, listRecentUsers } from "@/lib/auth/server";
-import { isAdminRole } from "@/lib/auth/constants";
-
+/** GET /api/admin/users — lista de usuarios (mock; sustituir por Drizzle) */
 export async function GET() {
-  const account = await getCurrentAccount();
-
-  if (!account) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
-  if (!isAdminRole(account.role)) {
-    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-  }
-
-  const users = await listRecentUsers(50);
-  return NextResponse.json({ users });
+  return Response.json({ success: true, data: adminUsers });
 }
-
